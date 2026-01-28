@@ -1,0 +1,253 @@
+---
+alwaysApply: true
+---
+
+1. The system’s mental model
+
+Think of your product as three core layers:
+
+A. Signals
+
+Anything that comes in:
+
+• Slack message
+• Email message
+• Call recording transcript
+• Dev update video summary
+• Manual notes
+• Client text
+• Internal message
+
+⸻
+
+B. Interpretation
+
+Your AI engine does 3 jobs:
+
+1. Understand context
+What project? Who’s speaking? External or internal? Is this urgent? Is this chatter?
+
+2. Extract meaning
+Is this:
+• an action item
+• a decision
+• information
+• reminder
+• status update
+• scheduling request
+• a bug report
+• something requiring acknowledgment
+• something requiring no action
+
+3. Derive tasks only when necessary
+And avoid spam at all costs.
+
+⸻
+
+C. Actionable Output
+
+This ends in:
+
+• a task
+• a reminder
+• a “reply needed” signal
+• a summary
+• or nothing (“just noise”)
+
+This is where you win or lose trust.
+
+⸻
+
+2. The ingestion layer
+
+This is where 90 percent of SaaS startups fail because integration sprawl kills them. But since you have very intentional scope, you’re safe.
+
+⸻
+
+Slack integration
+
+You allow the user to pick exactly which channels to monitor:
+
+• #client-project
+• #dev-team
+• #announcements
+• #internal-updates
+
+You support:
+
+• threads
+• main channel messages
+• reactions (e.g., :white_check_mark: = done)
+• simple commands
+
+❗Hard question
+
+How will you handle Slack rate limits and missed messages during downtime?
+This is a real engineering problem.
+
+Possible fix:
+
+• Use Slack Events API (real-time)
+• As a fallback, do a “sync last 50 messages” every minute
+
+⸻
+
+Email integration
+
+You’re not reading the Gmail inbox — you’re filtering only:
+
+From: client@example
+To: you
+Project: XYZ
+
+User gives:
+
+• List of client emails
+• List of internal team emails
+
+Anything else is ignored.
+
+This is realistic and clean.
+
+⸻
+
+Call recording
+
+You don’t integrate with WhatsApp — you simply add:
+
+A “Start Call Recording” button inside your app
+
+During a call with a dev or client, you click:
+
+▶ Start Recording
+
+You store:
+
+• Audio
+• Transcript
+• Summary
+• Tasks extracted
+
+This is simple and completely eliminates complex telephony integrations.
+
+⸻
+
+3. The Task Intelligence Engine (the hardest part)
+
+Your system needs a 4-tier classification:
+
+⸻
+
+Tier 1 — Message Type:
+
+Is this:
+
+• request
+• question
+• update
+• complaint
+• decision
+• confirmation
+• bug report
+• idea
+• approval
+• irrelevant
+
+⸻
+
+Tier 2 — Actionability
+
+Does this require:
+
+• a reply
+• a task
+• both
+• neither
+
+⸻
+
+Tier 3 — Task clarity
+
+Is the task:
+
+• explicit (“Fix the bug on the login page”)
+• implicit (“This still doesn’t work”)
+• ambiguous
+
+Your system must ask for clarification if too ambiguous.
+
+⸻
+
+Tier 4 — Ownership
+
+Who is responsible:
+
+• PM
+• Dev
+• QA
+• Designer
+• Client (rare)
+• Uncategorized → “Assign later”
+
+⸻
+
+Precision > Quantity
+
+If you generate too many tasks, the product dies.
+So you need strict filters like:
+
+• ignore “okay”, “noted”, “thanks”
+• ignore messages where the user already replied
+• ignore purely conversational threads
+• group burst messages into one task
+
+⸻
+
+4. Prioritization logic (your biggest differentiator)
+
+You said:
+
+Every client message is top priority
+2-minute SLA
+Internal messages lower priority
+
+This is huge.
+
+So your prioritization should be:
+
+Level 1: Client needs reply
+
+Signal: “Client sent message, no one replied.”
+Action: Immediate alert.
+
+Level 2: Client action required
+
+Signal: Request or question requiring your input.
+Action: High-priority task.
+
+Level 3: Internal actionable item
+
+Dev asks for clarification, bug reported, code review needed.
+
+Level 4: Low-priority updates
+
+Dev status, new builds, FYI notes.
+
+⸻
+
+Bonus: Auto-detect sentiment
+
+A frustrated client message = instant top priority.
+
+⸻
+
+5. UX Philosophy (Very important)
+
+Your product CANNOT look like ClickUp.
+If it does, you are dead.
+
+Your UI must be:
+
+Inbox-first.
+
+Like:

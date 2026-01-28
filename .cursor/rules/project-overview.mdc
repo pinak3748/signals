@@ -1,0 +1,190 @@
+---
+alwaysApply: true
+---
+
+Project Overview for AI Context
+
+1. Project Name
+
+Multi Channel Project Command Center (Working Title)
+
+An AI powered command center that centralizes communication across Slack, email, and call recordings into a unified inbox while extracting actionable tasks and prioritizing client messages.
+
+⸻
+
+2. Core Problem
+
+Modern PMs managing multiple simultaneous projects suffer from fragmented communication across platforms. Messages come in through:
+	•	Slack (multiple channels and threads)
+	•	Email from multiple clients
+	•	Internal developer updates
+	•	Ad hoc calls (WhatsApp, Zoom, Huddle)
+
+This causes:
+	•	Missed client messages
+	•	Missed deadlines
+	•	Loss of context
+	•	Manual creation of tasks
+	•	Heavy cognitive overhead
+
+The stakes are high, especially when strict SLAs like responding to clients within two minutes are mandatory.
+
+⸻
+
+3. Core Solution
+
+A single AI powered system that:
+	•	Ingests communication from selected Slack channels and defined email addresses.
+	•	Allows recording and transcribing of calls.
+	•	Understands the context of each message.
+	•	Identifies and extracts actual tasks.
+	•	Flags client queries or requests that require immediate response.
+	•	Displays everything in a clean inbox style UI.
+
+The system acts as the PM’s second brain, routing signals from multiple platforms into clear, prioritized action items.
+
+⸻
+
+4. High Level Capabilities
+
+4.1 Unified Communication Ingestion
+	•	Real time Slack message ingestion.
+	•	Filtered email ingestion.
+	•	Manual call recording with transcripts.
+	•	Internal vs external sender identification.
+
+4.2 AI Understanding Layer
+	•	Natural language interpretation of all messages.
+	•	Classification into actionable vs non actionable.
+	•	Extraction of tasks, questions, deadlines, and blockers.
+	•	Deduplication and grouping of related messages.
+	•	Noise removal.
+
+4.3 Prioritization Layer
+	•	Client messages take highest priority.
+	•	Automatic “reply needed” alerts.
+	•	Automatic task ranking.
+	•	Sentiment sensitivity for potential escalation.
+
+4.4 UI Output Layer
+	•	Inbox style layout prioritizing attention.
+	•	Task list with context.
+	•	Call transcript summaries.
+	•	Activity feed per project.
+
+⸻
+
+5. System Entities
+
+5.1 Project (Fleet)
+
+Central container that holds:
+	•	Slack sources
+	•	Email sources
+	•	Call logs
+	•	Messages
+	•	Tasks
+	•	Prioritization rules
+
+5.2 Sources
+
+Each project consists of one or more sources:
+	•	Slack Channel
+	•	Email Address Filter
+	•	Call Recording
+	•	Internal Notes
+
+5.3 Message Object
+
+Each message has:
+	•	Sender identity (internal/external)
+	•	Message content
+	•	Source type
+	•	Timestamp
+	•	Thread context
+	•	Actionability metadata
+
+5.4 Task Object
+
+Each task includes:
+	•	Title
+	•	Description
+	•	Priority
+	•	Suggested assignee
+	•	Linked message IDs
+	•	Timestamp
+	•	Status (open/closed)
+
+⸻
+
+6. User Workflow Overview
+
+Step 1: Create Project
+
+User creates a project and selects data sources.
+
+Step 2: Communication Ingestion
+
+System listens to Slack channels and emails, and stores messages.
+
+Step 3: AI Interpretation
+
+AI processes each message and determines:
+	•	Does this require action or reply?
+	•	Should this be grouped as part of another task?
+	•	Is this irrelevant?
+
+Step 4: Inbox Output
+
+Tasks and important messages appear in a prioritized feed.
+
+Step 5: PM Action
+
+User reviews tasks, assigns ownership, and responds to client messages.
+
+Step 6: Continuous Sync
+
+System stays updated through periodic fetch + real time events.
+
+⸻
+
+7. MVP Scope Summary
+	•	Slack + Gmail ingestion.
+	•	Unified inbox.
+	•	Basic task extraction.
+	•	Client priority detection.
+	•	Call recording + transcription.
+	•	Minimal clean UI.
+
+Not included in MVP:
+	•	WhatsApp integration.
+	•	Deep PM tooling.
+	•	Big dashboards.
+	•	Mobile app.
+	•	Automations.
+
+⸻
+
+8. Key Technical Risks
+	•	AI over generating tasks (noise).
+	•	Misclassification of critical messages.
+	•	Slack rate limits.
+	•	Email sync reliability.
+	•	Transcript accuracy.
+	•	Security for call recordings.
+
+⸻
+
+9. Long Term Vision
+
+To evolve into the primary brain of a project manager’s workflow where all communication becomes structured, prioritized, and turned into action items.
+
+Future possibilities:
+	•	WhatsApp and Teams integration.
+	•	Automated client update emails.
+	•	Intelligent scheduling.
+	•	KPI tracking.
+	•	Integration with Jira/ClickUp.
+	•	Full mobile ecosystem for real time SLA notifications.
+
+IMPORTNAT : DO NOT GENERATE ANY DOCUMETNATION UNLESS AND UNTIL IT'S SPECIFIED BY THE USER.

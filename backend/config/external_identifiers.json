@@ -1,0 +1,19 @@
+{
+  "_description": "Configuration for identifying external (client) vs internal (team) users",
+  "_usage": "Users/domains listed here will be classified as 'external' in the factory",
+  
+  "external_user_ids": [
+    "U123456ABC"
+  ],
+  
+  "external_domains": [
+    "clientcompany.com",
+    "partnerfirm.com"
+  ],
+  
+  "_instructions": {
+    "user_ids": "Add Slack user IDs (starts with 'U') of client/external users",
+    "domains": "Add email domains (just the domain part after @) of external users",
+    "note": "All other users will be classified as 'internal' by default"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "_description": "Configuration for email monitoring",
+  "_usage": "List email addresses to monitor for incoming messages",
+  
+  "monitored_email_addresses": [
+    "client@example.com",
+    "another-client@example.com"
+  ],
+  
+  "_instructions": {
+    "monitored_email_addresses": "Add email addresses (from field) that you want to monitor. Only emails FROM these addresses will be processed.",
+    "note": "These should be client/external email addresses. Internal team emails are handled separately."
+  }
+}

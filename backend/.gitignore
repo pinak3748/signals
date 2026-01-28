@@ -1,0 +1,6 @@
+.env
+
+signals.jsonl
+gmail_credentials.json
+slack_messages.jsonl
+slack_user_cache.json

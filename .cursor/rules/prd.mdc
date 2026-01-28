@@ -1,0 +1,215 @@
+---
+alwaysApply: true
+---
+Product Requirements Document (PRD)
+
+1. Overview
+
+This product is an AI powered command center for project managers handling multiple client projects across fragmented communication channels. It centralizes messages from Slack, email, call recordings, and internal updates into one unified inbox. The system interprets all incoming signals, extracts actionable tasks, prioritizes client communication, and prevents missed deadlines or SLA breaches.
+
+The product is not a traditional PM tool. It is an AI router layer focused on communication driven task extraction and prioritization.
+
+⸻
+
+2. Goals
+
+Primary Goals
+	•	Reduce context switching for PMs.
+	•	Prevent missed messages across Slack and email.
+	•	Automatically identify actionable items from all channels.
+	•	Create accurate tasks with minimal noise.
+	•	Provide a prioritized view of what needs attention.
+	•	Allow recording and transcription of calls.
+	•	Ensure client messages trigger instant high priority visibility.
+
+Secondary Goals
+	•	Clean and minimal UX.
+	•	Clear classification between internal and external communication.
+	•	Easy onboarding by selecting specific channels and emails.
+
+⸻
+
+3. Target Users
+	•	Agencies managing multiple client projects.
+	•	Team leads juggling development and client updates.
+	•	Freelancers or PMs handling multiple communication streams.
+	•	Small teams without heavy PM tools like Jira.
+
+⸻
+
+4. Core Features
+
+4.1 Project (Fleet) Creation
+	•	Users create a project.
+	•	They assign communication sources:
+	•	Slack channels (selected)
+	•	Client email addresses
+	•	Internal team email addresses
+	•	Optional: Add internal notes and tags.
+
+4.2 Communication Ingestion Layer
+
+Slack
+	•	Read messages from selected channels only.
+	•	Support threads and reactions.
+	•	Classify sender as internal or external.
+
+Email
+	•	Parse only messages from specified email addresses.
+	•	Ignore all unrelated inbox messages.
+
+Call Recording
+	•	Button to start recording a call.
+	•	Store audio, transcription, summary, and extracted tasks.
+
+⸻
+
+5. AI Interpretation Engine
+
+5.1 Message Classification
+
+Each message is categorized as:
+	•	Action request
+	•	Decision
+	•	Update
+	•	Question
+	•	Complaint
+	•	Bug report
+	•	Information
+	•	Irrelevant
+
+5.2 Actionability Detection
+
+AI determines whether the message requires:
+	•	A reply
+	•	A task
+	•	Both
+	•	Nothing
+
+5.3 Task Extraction
+
+Tasks contain:
+	•	Title
+	•	Description (AI generated)
+	•	Priority
+	•	Suggested assignee
+	•	Source type (Slack, email, call)
+	•	Timestamp
+
+5.4 Deduplication and Noise Reduction
+	•	Ignore conversational chatter.
+	•	Avoid multiple tasks for sequential messages.
+	•	Group related messages into a single task.
+	•	Ignore updates that have been replied to.
+
+⸻
+
+6. Prioritization Logic
+
+Priority Levels
+	1.	Top Priority: Client messages requiring reply.
+	2.	High Priority: Client messages with action items.
+	3.	Medium Priority: Internal team requests.
+	4.	Low Priority: Routine updates.
+
+SLA Enforcement
+	•	Identify client messages with no reply.
+	•	Trigger real time or push notifications.
+	•	Display at top of inbox until resolved.
+
+⸻
+
+7. User Interface
+
+7.1 Inbox First Design
+
+The system is not a Kanban tool. It is an inbox.
+
+Sections:
+	•	Reply Needed
+	•	Your Tasks
+	•	Team Tasks
+	•	Recent Communication
+
+Each entry shows:
+	•	Summary
+	•	Source
+	•	Priority
+	•	Linked tasks or context
+
+7.2 Task Panel
+
+Tasks created by AI are editable.
+
+7.3 Call Recording Panel
+	•	Display transcript
+	•	Summaries
+	•	Extracted tasks
+
+⸻
+
+8. Data Model (High Level)
+
+Entities
+	•	User
+	•	Project
+	•	Communication Source (Slack, Email, Call)
+	•	Message
+	•	Task
+	•	Priority Rule
+	•	Transcript
+
+⸻
+
+9. MVP Scope
+
+Included in MVP
+	•	Slack ingestion
+	•	Email ingestion
+	•	Manual call recording + transcription
+	•	Inbox UI
+	•	Task creation from messages
+	•	Basic prioritization rules
+	•	Client message alerting
+
+Not Included in MVP
+	•	WhatsApp integration
+	•	Jira/ClickUp syncing
+	•	Multi PM workflows
+	•	Advanced automation rules
+	•	Analytics
+
+⸻
+
+10. Technical Considerations
+	•	Slack Events API for real time sync
+	•	Gmail API with filtered senders
+	•	Reliable fallback sync every minute
+	•	Transcription via external AI or built in model
+	•	Rate limit handling
+
+⸻
+
+11. Risks
+	•	Incorrect task generation creating noise
+	•	Missing messages during integration failures
+	•	Scaling Slack ingestion
+	•	Security and privacy concerns for recorded calls
+
+⸻
+
+12. Success Metrics
+	•	Reduction in missed client messages
+	•	Reduction in context switching time
+	•	Accuracy of task extraction
+	•	Daily active PMs
+	•	Time from client message to PM reply
+
+⸻
+
+13. Future Possibilities
+	•	WhatsApp integration
+	•	Auto push tasks to Jira/ClickUp
+	•	Mobile app with push notifications
+	•	Internal and external dashboards
+	•	Sentiment analysis for client messages
