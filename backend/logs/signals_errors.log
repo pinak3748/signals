@@ -7826,3 +7826,1964 @@ AttributeError: 'NoneType' object has no attribute 'close'
 timestamp=2025-12-19T17:43:21.522919 | level=[31mERROR[0m | logger=signals.ai | message=Ollama request timed out after 15s | module=ai_service | function=_call_ollama | line=77
 timestamp=2026-01-28T08:21:33.563019 | level=[31mERROR[0m | logger=signals.ai | message=Ollama request timed out after 15s | module=ai_service | function=_call_ollama | line=77
 timestamp=2026-01-28T08:21:33.563527 | level=[31mERROR[0m | logger=signals.ai | message=❌ Ollama connection test failed: Ollama request timed out after 15s | module=ai_service | function=test_connection | line=877
+timestamp=2026-01-28T10:04:45.928297 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 938, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:05:06.231301 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 938, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:05:23.188815 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 938, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:05:33.599689 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 938, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:05:48.814970 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 938, in start
+    logger.error(f"Error starting email processing: {e}", exc_info=True)
+    ^^^^^^^^^^^^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:06:26.841879 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 971, in start
+    # Log signal creation
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:07:08.161486 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1073, in start
+    logger.debug("Service not running, nothing to stop")
+    ^^^^^^^^^^^^^^^^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:07:47.608182 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1068, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:13:09.829857 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1068, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:22:15.685231 | level=[31mERROR[0m | logger=signals.rag | message=❌ Failed to initialize Qdrant client: [Errno 61] Connection refused | module=rag_service | function=__init__ | line=76
+timestamp=2026-01-28T10:22:17.218070 | level=[31mERROR[0m | logger=signals.rag | message=❌ Failed to initialize Qdrant client: [Errno 61] Connection refused | module=rag_service | function=__init__ | line=76
+timestamp=2026-01-28T10:26:32.913091 | level=[31mERROR[0m | logger=signals.rag | message=Failed to search Qdrant for project context: 'QdrantClient' object has no attribute 'search' | module=rag_service | function=search_project_context | line=248 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/services/rag_service.py", line 221, in search_project_context
+    results = self.client.search(
+              ^^^^^^^^^^^^^^^^^^
+AttributeError: 'QdrantClient' object has no attribute 'search'
+timestamp=2026-01-28T10:43:55.993879 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1068, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:44:17.136206 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1068, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:44:23.287484 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1068, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:44:44.183511 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1068, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:46:39.348263 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1068, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:46:49.968793 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1068, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:47:32.835956 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1068, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:47:38.431785 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1068, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:47:57.438636 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1068, in start
+    logger.info("✅ Email processing started")
+    ^^^^^^^^^^^^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:48:30.935887 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1123, in start
+    logger.info("🎯 SIGNAL GENERATED AND STORED")
+    ^^^^^^^^^^^^^^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:48:54.544919 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1200, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:49:26.462181 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1200, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:50:47.369739 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1200, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T10:51:53.099026 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1200, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T11:04:01.464216 | level=[31mERROR[0m | logger=signals.tasks.reminders | message=Error in check_and_fire_reminders: No module named 'services' | module=reminder_tasks | function=check_and_fire_reminders | line=106 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/tasks/reminder_tasks.py", line 27, in check_and_fire_reminders
+    from services.message_processor import MessageProcessorService
+ModuleNotFoundError: No module named 'services'
+timestamp=2026-01-28T11:05:01.426207 | level=[31mERROR[0m | logger=signals.tasks.reminders | message=Error in check_and_fire_reminders: No module named 'services' | module=reminder_tasks | function=check_and_fire_reminders | line=106 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/tasks/reminder_tasks.py", line 27, in check_and_fire_reminders
+    from services.message_processor import MessageProcessorService
+ModuleNotFoundError: No module named 'services'
+timestamp=2026-01-28T11:06:01.453617 | level=[31mERROR[0m | logger=signals.tasks.reminders | message=Error in check_and_fire_reminders: No module named 'services' | module=reminder_tasks | function=check_and_fire_reminders | line=106 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/tasks/reminder_tasks.py", line 27, in check_and_fire_reminders
+    from services.message_processor import MessageProcessorService
+ModuleNotFoundError: No module named 'services'
+timestamp=2026-01-28T11:06:11.399860 | level=[31mERROR[0m | logger=signals.ai | message=Error checking if reminder needed: 'AIService' object has no attribute '_safe_json_parse' | module=ai_service | function=check_if_needs_reminder | line=957 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/services/ai_service.py", line 928, in check_if_needs_reminder
+    result = self._safe_json_parse(response)
+             ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'AIService' object has no attribute '_safe_json_parse'
+timestamp=2026-01-28T11:06:50.523962 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1200, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T11:07:01.582744 | level=[31mERROR[0m | logger=signals.tasks.reminders | message=Error in check_and_fire_reminders: No module named 'services' | module=reminder_tasks | function=check_and_fire_reminders | line=106 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/tasks/reminder_tasks.py", line 27, in check_and_fire_reminders
+    Periodic task that checks for reminders due to fire and fires them.
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'services'
+timestamp=2026-01-28T11:08:01.494697 | level=[31mERROR[0m | logger=signals.tasks.reminders | message=Error in check_and_fire_reminders: No module named 'services' | module=reminder_tasks | function=check_and_fire_reminders | line=106 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/tasks/reminder_tasks.py", line 27, in check_and_fire_reminders
+    """
+    
+ModuleNotFoundError: No module named 'services'
+timestamp=2026-01-28T11:09:01.479675 | level=[31mERROR[0m | logger=signals.tasks.reminders | message=Error in check_and_fire_reminders: No module named 'services' | module=reminder_tasks | function=check_and_fire_reminders | line=106 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/tasks/reminder_tasks.py", line 27, in check_and_fire_reminders
+    """
+    
+ModuleNotFoundError: No module named 'services'
+timestamp=2026-01-28T11:10:01.485062 | level=[31mERROR[0m | logger=signals.tasks.reminders | message=Error in check_and_fire_reminders: No module named 'services' | module=reminder_tasks | function=check_and_fire_reminders | line=106 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/tasks/reminder_tasks.py", line 27, in check_and_fire_reminders
+    """
+    
+ModuleNotFoundError: No module named 'services'
+timestamp=2026-01-28T11:11:01.484670 | level=[31mERROR[0m | logger=signals.tasks.reminders | message=Error in check_and_fire_reminders: No module named 'services' | module=reminder_tasks | function=check_and_fire_reminders | line=106 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/tasks/reminder_tasks.py", line 27, in check_and_fire_reminders
+    """
+    
+ModuleNotFoundError: No module named 'services'
+timestamp=2026-01-28T11:12:01.482162 | level=[31mERROR[0m | logger=signals.tasks.reminders | message=Error in check_and_fire_reminders: No module named 'services' | module=reminder_tasks | function=check_and_fire_reminders | line=106 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/tasks/reminder_tasks.py", line 27, in check_and_fire_reminders
+    """
+    
+ModuleNotFoundError: No module named 'services'
+timestamp=2026-01-28T11:13:01.507881 | level=[31mERROR[0m | logger=signals.tasks.reminders | message=Error in check_and_fire_reminders: cannot import name 'SlackMessageFactory' from partially initialized module 'factories' (most likely due to a circular import) (/Users/pinakfaldu/signals/backend/factories/__init__.py) | module=reminder_tasks | function=check_and_fire_reminders | line=114 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/tasks/reminder_tasks.py", line 36, in check_and_fire_reminders
+    from factories.pm_config_factory import PMConfigFactory
+  File "/Users/pinakfaldu/signals/backend/factories/__init__.py", line 23, in <module>
+    from .slack_factory import SlackMessageFactory
+  File "/Users/pinakfaldu/signals/backend/factories/slack_factory.py", line 25, in <module>
+    from services.user_mention_resolver import UserMentionResolver
+  File "/Users/pinakfaldu/signals/backend/services/__init__.py", line 7, in <module>
+    from .message_processor import MessageProcessorService
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 14, in <module>
+    from factories import SlackMessageFactory, EmailMessageFactory, ProcessedMessage
+ImportError: cannot import name 'SlackMessageFactory' from partially initialized module 'factories' (most likely due to a circular import) (/Users/pinakfaldu/signals/backend/factories/__init__.py)
+timestamp=2026-01-28T11:14:01.497583 | level=[31mERROR[0m | logger=signals.tasks.reminders | message=Error in check_and_fire_reminders: cannot import name 'SlackMessageFactory' from partially initialized module 'factories' (most likely due to a circular import) (/Users/pinakfaldu/signals/backend/factories/__init__.py) | module=reminder_tasks | function=check_and_fire_reminders | line=114 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/tasks/reminder_tasks.py", line 36, in check_and_fire_reminders
+    from factories.pm_config_factory import PMConfigFactory
+  File "/Users/pinakfaldu/signals/backend/factories/__init__.py", line 23, in <module>
+    from .slack_factory import SlackMessageFactory
+  File "/Users/pinakfaldu/signals/backend/factories/slack_factory.py", line 25, in <module>
+    from services.user_mention_resolver import UserMentionResolver
+  File "/Users/pinakfaldu/signals/backend/services/__init__.py", line 7, in <module>
+    from .message_processor import MessageProcessorService
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 14, in <module>
+    from factories import SlackMessageFactory, EmailMessageFactory, ProcessedMessage
+ImportError: cannot import name 'SlackMessageFactory' from partially initialized module 'factories' (most likely due to a circular import) (/Users/pinakfaldu/signals/backend/factories/__init__.py)
+timestamp=2026-01-28T11:14:25.360124 | level=[31mERROR[0m | logger=signals.ai | message=Error checking if reminder needed: 'AIService' object has no attribute '_safe_json_parse' | module=ai_service | function=check_if_needs_reminder | line=957 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/services/ai_service.py", line 928, in check_if_needs_reminder
+    result = self._safe_json_parse(response)
+             ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'AIService' object has no attribute '_safe_json_parse'
+timestamp=2026-01-28T11:15:01.507227 | level=[31mERROR[0m | logger=signals.tasks.reminders | message=Error in check_and_fire_reminders: cannot import name 'SlackMessageFactory' from partially initialized module 'factories' (most likely due to a circular import) (/Users/pinakfaldu/signals/backend/factories/__init__.py) | module=reminder_tasks | function=check_and_fire_reminders | line=114 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/tasks/reminder_tasks.py", line 36, in check_and_fire_reminders
+    from factories.pm_config_factory import PMConfigFactory
+  File "/Users/pinakfaldu/signals/backend/factories/__init__.py", line 23, in <module>
+    from .slack_factory import SlackMessageFactory
+  File "/Users/pinakfaldu/signals/backend/factories/slack_factory.py", line 25, in <module>
+    from services.user_mention_resolver import UserMentionResolver
+  File "/Users/pinakfaldu/signals/backend/services/__init__.py", line 7, in <module>
+    from .message_processor import MessageProcessorService
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 14, in <module>
+    from factories import SlackMessageFactory, EmailMessageFactory, ProcessedMessage
+ImportError: cannot import name 'SlackMessageFactory' from partially initialized module 'factories' (most likely due to a circular import) (/Users/pinakfaldu/signals/backend/factories/__init__.py)
+timestamp=2026-01-28T11:15:03.511847 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1200, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T11:15:29.973345 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1200, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T11:15:40.031697 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1200, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T11:15:49.992684 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1200, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T11:15:56.298225 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1200, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T11:16:01.494809 | level=[31mERROR[0m | logger=signals.tasks.reminders | message=Error in check_and_fire_reminders: cannot import name 'SlackMessageFactory' from partially initialized module 'factories' (most likely due to a circular import) (/Users/pinakfaldu/signals/backend/factories/__init__.py) | module=reminder_tasks | function=check_and_fire_reminders | line=114 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/tasks/reminder_tasks.py", line 36, in check_and_fire_reminders
+    # The circular import happens because factories/__init__.py imports SlackMessageFactory
+  File "/Users/pinakfaldu/signals/backend/factories/__init__.py", line 23, in <module>
+    from .slack_factory import SlackMessageFactory
+  File "/Users/pinakfaldu/signals/backend/factories/slack_factory.py", line 25, in <module>
+    from services.user_mention_resolver import UserMentionResolver
+  File "/Users/pinakfaldu/signals/backend/services/__init__.py", line 7, in <module>
+    from .message_processor import MessageProcessorService
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 14, in <module>
+    from factories import SlackMessageFactory, EmailMessageFactory, ProcessedMessage
+ImportError: cannot import name 'SlackMessageFactory' from partially initialized module 'factories' (most likely due to a circular import) (/Users/pinakfaldu/signals/backend/factories/__init__.py)
+timestamp=2026-01-28T11:16:14.202509 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1200, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T11:16:37.147334 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1200, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T11:17:01.502468 | level=[31mERROR[0m | logger=signals.tasks.reminders | message=Error in check_and_fire_reminders: cannot import name 'SlackMessageFactory' from partially initialized module 'factories' (most likely due to a circular import) (/Users/pinakfaldu/signals/backend/factories/__init__.py) | module=reminder_tasks | function=check_and_fire_reminders | line=114 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/tasks/reminder_tasks.py", line 36, in check_and_fire_reminders
+  File "/Users/pinakfaldu/signals/backend/factories/__init__.py", line 23, in <module>
+    from .slack_factory import SlackMessageFactory
+  File "/Users/pinakfaldu/signals/backend/factories/slack_factory.py", line 25, in <module>
+    from services.user_mention_resolver import UserMentionResolver
+  File "/Users/pinakfaldu/signals/backend/services/__init__.py", line 7, in <module>
+    from .message_processor import MessageProcessorService
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 14, in <module>
+    from factories import SlackMessageFactory, EmailMessageFactory, ProcessedMessage
+ImportError: cannot import name 'SlackMessageFactory' from partially initialized module 'factories' (most likely due to a circular import) (/Users/pinakfaldu/signals/backend/factories/__init__.py)
+timestamp=2026-01-28T11:18:01.500766 | level=[31mERROR[0m | logger=signals.tasks.reminders | message=Error in check_and_fire_reminders: cannot import name 'SlackMessageFactory' from partially initialized module 'factories' (most likely due to a circular import) (/Users/pinakfaldu/signals/backend/factories/__init__.py) | module=reminder_tasks | function=check_and_fire_reminders | line=114 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/tasks/reminder_tasks.py", line 36, in check_and_fire_reminders
+  File "/Users/pinakfaldu/signals/backend/factories/__init__.py", line 23, in <module>
+    from .slack_factory import SlackMessageFactory
+  File "/Users/pinakfaldu/signals/backend/factories/slack_factory.py", line 25, in <module>
+    from services.user_mention_resolver import UserMentionResolver
+  File "/Users/pinakfaldu/signals/backend/services/__init__.py", line 7, in <module>
+    from .message_processor import MessageProcessorService
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 14, in <module>
+    from factories import SlackMessageFactory, EmailMessageFactory, ProcessedMessage
+ImportError: cannot import name 'SlackMessageFactory' from partially initialized module 'factories' (most likely due to a circular import) (/Users/pinakfaldu/signals/backend/factories/__init__.py)
+timestamp=2026-01-28T11:18:26.336704 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1200, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T11:18:36.995831 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1200, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T11:18:42.918403 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1200, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T11:19:01.514449 | level=[31mERROR[0m | logger=signals.tasks.reminders | message=Error in check_and_fire_reminders: cannot import name 'SlackMessageFactory' from partially initialized module 'factories' (most likely due to a circular import) (/Users/pinakfaldu/signals/backend/factories/__init__.py) | module=reminder_tasks | function=check_and_fire_reminders | line=114 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/tasks/reminder_tasks.py", line 36, in check_and_fire_reminders
+    Args:
+        ^
+  File "/Users/pinakfaldu/signals/backend/factories/__init__.py", line 23, in <module>
+    from .slack_factory import SlackMessageFactory
+  File "/Users/pinakfaldu/signals/backend/factories/slack_factory.py", line 25, in <module>
+    from services.user_mention_resolver import UserMentionResolver
+  File "/Users/pinakfaldu/signals/backend/services/__init__.py", line 7, in <module>
+    from .message_processor import MessageProcessorService
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 14, in <module>
+    from factories import SlackMessageFactory, EmailMessageFactory, ProcessedMessage
+ImportError: cannot import name 'SlackMessageFactory' from partially initialized module 'factories' (most likely due to a circular import) (/Users/pinakfaldu/signals/backend/factories/__init__.py)
+timestamp=2026-01-28T11:19:03.622078 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1200, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T11:19:05.089166 | level=[31mERROR[0m | logger=signals.processor | message=❌ Failed to initialize PM reminder services: pm_config must be a PMConfigService instance | module=message_processor | function=_init_reminder_services | line=209 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 187, in _init_reminder_services
+    self.reminder_detection = reminder_detection_factory.create()
+                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_detection_factory.py", line 84, in create
+    self.validate_dependencies()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_detection_factory.py", line 58, in validate_dependencies
+    raise ValueError("pm_config must be a PMConfigService instance")
+ValueError: pm_config must be a PMConfigService instance
+timestamp=2026-01-28T11:19:22.474070 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1200, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T11:19:56.071807 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1202, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T11:19:59.999047 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1202, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T11:20:14.040792 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1202, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T11:20:23.893743 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1202, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T11:28:23.532989 | level=[31mERROR[0m | logger=signals.tasks.reminders | message=Error in check_and_fire_reminders: No module named 'factories' | module=reminder_tasks | function=check_and_fire_reminders | line=116 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/tasks/reminder_tasks.py", line 37, in check_and_fire_reminders
+    from factories.pm_config_factory import PMConfigFactory
+ModuleNotFoundError: No module named 'factories'
+timestamp=2026-01-28T11:29:23.542964 | level=[31mERROR[0m | logger=signals.tasks.reminders | message=Error in check_and_fire_reminders: No module named 'factories' | module=reminder_tasks | function=check_and_fire_reminders | line=116 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/tasks/reminder_tasks.py", line 37, in check_and_fire_reminders
+    from factories.pm_config_factory import PMConfigFactory
+ModuleNotFoundError: No module named 'factories'
+timestamp=2026-01-28T11:30:23.535262 | level=[31mERROR[0m | logger=signals.tasks.reminders | message=Error in check_and_fire_reminders: No module named 'factories' | module=reminder_tasks | function=check_and_fire_reminders | line=116 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/tasks/reminder_tasks.py", line 37, in check_and_fire_reminders
+    from factories.pm_config_factory import PMConfigFactory
+ModuleNotFoundError: No module named 'factories'
+timestamp=2026-01-28T11:31:23.523171 | level=[31mERROR[0m | logger=signals.tasks.reminders | message=Error in check_and_fire_reminders: No module named 'factories' | module=reminder_tasks | function=check_and_fire_reminders | line=116 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/tasks/reminder_tasks.py", line 37, in check_and_fire_reminders
+    from factories.pm_config_factory import PMConfigFactory
+ModuleNotFoundError: No module named 'factories'
+timestamp=2026-01-28T11:57:56.010851 | level=[31mERROR[0m | logger=signals.ai | message=Error checking if reminder needed: 'AIService' object has no attribute '_safe_json_parse' | module=ai_service | function=check_if_needs_reminder | line=957 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/services/ai_service.py", line 928, in check_if_needs_reminder
+    result = self._safe_json_parse(response)
+             ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'AIService' object has no attribute '_safe_json_parse'
+timestamp=2026-01-28T11:59:50.611178 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1202, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T12:00:21.848750 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1202, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T12:43:15.257174 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1202, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T12:43:29.514987 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1202, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T12:43:38.340303 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1202, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T12:43:39.811416 | level=[31mERROR[0m | logger=signals.processor | message=❌ Failed to initialize PM reminder services: name 'Any' is not defined | module=message_processor | function=_init_reminder_services | line=211 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 171, in _init_reminder_services
+    from factories.reminder_service_factory import ReminderServiceFactory
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 26, in <module>
+    class ReminderServiceFactory(BaseServiceFactory):
+    ...<109 lines>...
+            return service
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 43, in ReminderServiceFactory
+    ai_service: Optional[Any] = None
+                         ^^^
+NameError: name 'Any' is not defined. Did you mean: 'any'?
+timestamp=2026-01-28T12:43:40.658279 | level=[31mERROR[0m | logger=signals.processor | message=❌ Failed to initialize PM reminder services: name 'Any' is not defined | module=message_processor | function=_init_reminder_services | line=211 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 171, in _init_reminder_services
+    from factories.reminder_service_factory import ReminderServiceFactory
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 26, in <module>
+    class ReminderServiceFactory(BaseServiceFactory):
+    ...<109 lines>...
+            return service
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 43, in ReminderServiceFactory
+    ai_service: Optional[Any] = None
+                         ^^^
+NameError: name 'Any' is not defined. Did you mean: 'any'?
+timestamp=2026-01-28T12:43:41.502199 | level=[31mERROR[0m | logger=signals.processor | message=❌ Failed to initialize PM reminder services: name 'Any' is not defined | module=message_processor | function=_init_reminder_services | line=211 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 171, in _init_reminder_services
+    from factories.reminder_service_factory import ReminderServiceFactory
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 26, in <module>
+    class ReminderServiceFactory(BaseServiceFactory):
+    ...<109 lines>...
+            return service
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 43, in ReminderServiceFactory
+    ai_service: Optional[Any] = None
+                         ^^^
+NameError: name 'Any' is not defined. Did you mean: 'any'?
+timestamp=2026-01-28T12:43:45.758787 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1202, in start
+    logger.warning("AI service connection failed - signals will be created with basic rules only")
+    ^^^^^^^^^^^^^^^^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T12:43:47.094182 | level=[31mERROR[0m | logger=signals.processor | message=❌ Failed to initialize PM reminder services: name 'Any' is not defined | module=message_processor | function=_init_reminder_services | line=212 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 171, in _init_reminder_services
+    from factories.reminder_service_factory import ReminderServiceFactory
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 26, in <module>
+    class ReminderServiceFactory(BaseServiceFactory):
+    ...<109 lines>...
+            return service
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 43, in ReminderServiceFactory
+    ai_service: Optional[Any] = None
+                         ^^^
+NameError: name 'Any' is not defined. Did you mean: 'any'?
+timestamp=2026-01-28T12:43:47.930387 | level=[31mERROR[0m | logger=signals.processor | message=❌ Failed to initialize PM reminder services: name 'Any' is not defined | module=message_processor | function=_init_reminder_services | line=212 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 171, in _init_reminder_services
+    from factories.reminder_service_factory import ReminderServiceFactory
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 26, in <module>
+    class ReminderServiceFactory(BaseServiceFactory):
+    ...<109 lines>...
+            return service
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 43, in ReminderServiceFactory
+    ai_service: Optional[Any] = None
+                         ^^^
+NameError: name 'Any' is not defined. Did you mean: 'any'?
+timestamp=2026-01-28T12:43:52.242377 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1223, in start
+    if signal.extracted_tasks:
+    ^^^^^^^^^^^^^^^^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T12:43:53.725896 | level=[31mERROR[0m | logger=signals.processor | message=❌ Failed to initialize PM reminder services: name 'Any' is not defined | module=message_processor | function=_init_reminder_services | line=212 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 171, in _init_reminder_services
+    from factories.reminder_service_factory import ReminderServiceFactory
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 26, in <module>
+    class ReminderServiceFactory(BaseServiceFactory):
+    ...<109 lines>...
+            return service
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 43, in ReminderServiceFactory
+    ai_service: Optional[Any] = None
+                         ^^^
+NameError: name 'Any' is not defined. Did you mean: 'any'?
+timestamp=2026-01-28T12:44:01.019188 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1283, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T12:44:02.472662 | level=[31mERROR[0m | logger=signals.processor | message=❌ Failed to initialize PM reminder services: name 'Any' is not defined | module=message_processor | function=_init_reminder_services | line=212 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 171, in _init_reminder_services
+    from factories.reminder_service_factory import ReminderServiceFactory
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 26, in <module>
+    class ReminderServiceFactory(BaseServiceFactory):
+    ...<109 lines>...
+            return service
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 43, in ReminderServiceFactory
+    ai_service: Optional[Any] = None
+                         ^^^
+NameError: name 'Any' is not defined. Did you mean: 'any'?
+timestamp=2026-01-28T12:44:03.365114 | level=[31mERROR[0m | logger=signals.processor | message=❌ Failed to initialize PM reminder services: name 'Any' is not defined | module=message_processor | function=_init_reminder_services | line=212 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 171, in _init_reminder_services
+    from factories.reminder_service_factory import ReminderServiceFactory
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 26, in <module>
+    class ReminderServiceFactory(BaseServiceFactory):
+    ...<109 lines>...
+            return service
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 43, in ReminderServiceFactory
+    ai_service: Optional[Any] = None
+                         ^^^
+NameError: name 'Any' is not defined. Did you mean: 'any'?
+timestamp=2026-01-28T12:44:07.684384 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1283, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T12:44:09.088988 | level=[31mERROR[0m | logger=signals.processor | message=❌ Failed to initialize PM reminder services: name 'Any' is not defined | module=message_processor | function=_init_reminder_services | line=212 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 171, in _init_reminder_services
+    from factories.reminder_service_factory import ReminderServiceFactory
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 26, in <module>
+    class ReminderServiceFactory(BaseServiceFactory):
+    ...<109 lines>...
+            return service
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 43, in ReminderServiceFactory
+    ai_service: Optional[Any] = None
+                         ^^^
+NameError: name 'Any' is not defined. Did you mean: 'any'?
+timestamp=2026-01-28T12:44:12.293517 | level=[31mERROR[0m | logger=signals.processor | message=❌ Failed to initialize PM reminder services: name 'Any' is not defined | module=message_processor | function=_init_reminder_services | line=212 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 171, in _init_reminder_services
+    from factories.reminder_service_factory import ReminderServiceFactory
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 26, in <module>
+    class ReminderServiceFactory(BaseServiceFactory):
+    ...<109 lines>...
+            return service
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 43, in ReminderServiceFactory
+    ai_service: Optional[Any] = None
+                         ^^^
+NameError: name 'Any' is not defined. Did you mean: 'any'?
+timestamp=2026-01-28T12:47:01.749620 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T12:53:33.383099 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T12:53:45.911172 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T12:53:52.330361 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T12:54:05.124311 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T12:54:30.010974 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T12:54:36.759758 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T12:54:42.317761 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T12:54:50.647865 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T13:10:29.648693 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T13:10:38.474828 | level=[31mERROR[0m | logger=signals.processor | message=❌ Failed to initialize PM reminder services: name 'Any' is not defined | module=message_processor | function=_init_reminder_services | line=212 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 171, in _init_reminder_services
+    from factories.reminder_service_factory import ReminderServiceFactory
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 26, in <module>
+    class ReminderServiceFactory(BaseServiceFactory):
+    ...<109 lines>...
+            return service
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 43, in ReminderServiceFactory
+    ai_service: Optional[Any] = None
+                         ^^^
+NameError: name 'Any' is not defined. Did you mean: 'any'?
+timestamp=2026-01-28T13:10:39.884968 | level=[31mERROR[0m | logger=signals.processor | message=❌ Failed to initialize PM reminder services: name 'Any' is not defined | module=message_processor | function=_init_reminder_services | line=212 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 171, in _init_reminder_services
+    from factories.reminder_service_factory import ReminderServiceFactory
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 26, in <module>
+    class ReminderServiceFactory(BaseServiceFactory):
+    ...<109 lines>...
+            return service
+  File "/Users/pinakfaldu/signals/backend/factories/reminder_service_factory.py", line 43, in ReminderServiceFactory
+    ai_service: Optional[Any] = None
+                         ^^^
+NameError: name 'Any' is not defined. Did you mean: 'any'?
+timestamp=2026-01-28T13:10:52.810175 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T13:56:12.001257 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T14:28:39.856632 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T14:35:48.776821 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T14:36:07.488576 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T14:36:48.457070 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T14:43:40.702331 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T14:43:52.429002 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T14:43:57.247829 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T14:45:54.191400 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T14:46:07.181064 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T14:46:13.112590 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'
+timestamp=2026-01-28T16:20:27.946194 | level=[31mERROR[0m | logger=signals.ai | message=Ollama request timed out after 15s | module=ai_service | function=_call_ollama | line=77
+timestamp=2026-01-28T16:27:07.244232 | level=[31mERROR[0m | logger=signals.api | message=❌ Error in processor thread: 'NoneType' object has no attribute 'close' | module=main | function=run_processor | line=58 | exception=Traceback (most recent call last):
+  File "/Users/pinakfaldu/signals/backend/main.py", line 56, in run_processor
+    message_processor.start()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/services/message_processor.py", line 1296, in start
+    self.listener.start()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/slack_realtime_listener.py", line 267, in start
+    self.socket_client.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 227, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/client.py", line 197, in disconnect
+    self.current_session.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 201, in close
+    self.disconnect()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/pinakfaldu/signals/backend/path/to/venv/lib/python3.13/site-packages/slack_sdk/socket_mode/builtin/connection.py", line 191, in disconnect
+    self.sock.close()
+    ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'close'

@@ -7,7 +7,7 @@ import threading
 import asyncio
 import uuid
 
-from services import MessageProcessorService
+from services import MessageProcessorService, HealthCheckService
 from models import Signal
 from utils.logger import get_logger
 
@@ -91,6 +91,48 @@ async def health():
         "status": "healthy",
         "timestamp": datetime.utcnow().isoformat(),
         "processor_running": message_processor.is_running if message_processor else False,
+    }
+
+
+@app.get("/health/detailed")
+async def health_detailed():
+    """
+    Detailed health check endpoint with component status.
+    
+    Uses HealthCheckService to comprehensively check all system components.
+    
+    Returns:
+        dict: Detailed health status of all components
+    """
+    if not message_processor:
+        raise HTTPException(status_code=503, detail="Message processor not initialized")
+    
+    logger.debug("Detailed health check requested")
+    
+    health_service = HealthCheckService(message_processor=message_processor)
+    return health_service.get_full_health()
+
+
+@app.get("/health/celery")
+async def health_celery():
+    """
+    Health check endpoint for Celery background tasks.
+    
+    Returns:
+        dict: Status of Celery worker and scheduled tasks
+    """
+    logger.debug("Celery health check requested")
+    
+    if not message_processor:
+        raise HTTPException(status_code=503, detail="Message processor not initialized")
+    
+    health_service = HealthCheckService(message_processor=message_processor)
+    celery_health = health_service.check_celery()
+    
+    return {
+        "status": celery_health.get("status"),
+        "timestamp": datetime.utcnow().isoformat(),
+        "celery": celery_health,
     }
 
 

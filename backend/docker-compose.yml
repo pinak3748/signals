@@ -1,28 +1,50 @@
 version: "3.9"
 
 services:
-  db:
-    image: postgres:16
-    container_name: signals-db
-    environment:
-      POSTGRES_DB: signals
-      POSTGRES_USER: signals
-      POSTGRES_PASSWORD: signals
-    ports:
-      - "5433:5432"
-    volumes:
-      - db-data:/var/lib/postgresql/data
+  # db:
+  #   image: postgres:16
+  #   container_name: signals-db
+  #   environment:
+  #     POSTGRES_DB: signals
+  #     POSTGRES_USER: signals
+  #     POSTGRES_PASSWORD: signals
+  #   ports:
+  #     - "5433:5432"
+  #   volumes:
+  #     - db-data:/var/lib/postgresql/data
 
-  ollama:
-    image: ollama/ollama:latest
-    container_name: signals-ollama
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   container_name: signals-ollama
+  #   ports:
+  #     - "11434:11434"
+  #   environment:
+  #     OLLAMA_KEEP_ALIVE: 30m
+  #   volumes:
+  #     - ollama-data:/root/.ollama
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: signals-qdrant
     ports:
-      - "11434:11434"
-    environment:
-      OLLAMA_KEEP_ALIVE: 30m
+      - "6333:6333"  # REST API
+      - "6334:6334"  # gRPC
     volumes:
-      - ollama-data:/root/.ollama
+      - qdrant-data:/qdrant/storage
+    environment:
+      QDRANT__SERVICE__GRPC_PORT: 6334
+
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: signals-redis
+  #   ports:
+  #     - "6379:6379"
+  #   volumes:
+  #     - redis-data:/data
+  #   command: redis-server --appendonly yes
 
 volumes:
-  db-data:
-  ollama-data:
+  # db-data:
+  # ollama-data:
+  qdrant-data:
+  # redis-data:

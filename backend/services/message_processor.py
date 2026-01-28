@@ -11,7 +11,9 @@ import os
 from datetime import datetime, timedelta
 import time
 
-from factories import SlackMessageFactory, EmailMessageFactory, ProcessedMessage
+from factories.base_factory import ProcessedMessage
+from factories.slack_factory import SlackMessageFactory
+from factories.email_factory import EmailMessageFactory
 from config import load_external_identifiers, load_email_config
 from slack_realtime_listener import SlackRealtimeListener
 from models.signal import Signal, SignalStore
@@ -97,6 +99,11 @@ class MessageProcessorService:
         self._context_cache: Dict[str, Dict[str, Any]] = {}
         self._context_cache_ttl = 300  # 5 minutes in seconds
         
+        # Initialize RAG services for context retrieval
+        self._embedding_service = None
+        self._rag_service = None
+        self._init_rag_services()
+        
         # Email components (optional)
         self.email_factory: Optional[EmailMessageFactory] = None
         self.email_poller: Optional[EmailPoller] = None
@@ -109,6 +116,13 @@ class MessageProcessorService:
                 logger.warning(f"Could not initialize email components: {e}")
                 logger.warning("Email processing will be disabled")
                 enable_email = False
+        
+        # PM Reminder services (using factory pattern)
+        self.pm_config = None
+        self.reminder_detection = None
+        self.reminder_service = None
+        self.reply_detection = None
+        self._init_reminder_services()
         
         self.is_running = False
     
@@ -148,6 +162,83 @@ class MessageProcessorService:
                 self.factory.ingest_message(message_record)
         
         self.listener._process_message = new_process
+    
+    def _init_reminder_services(self) -> None:
+        """Initialize PM reminder services using factory pattern."""
+        try:
+            from factories.pm_config_factory import PMConfigFactory
+            from factories.reminder_detection_factory import ReminderDetectionFactory
+            from factories.reminder_service_factory import ReminderServiceFactory
+            from factories.reply_detection_factory import ReplyDetectionFactory
+            
+            logger.info("🔌 Initializing PM reminder services...")
+            
+            # Create PM config service
+            pm_config_factory = PMConfigFactory()
+            self.pm_config = pm_config_factory.create()
+            
+            if not self.pm_config.has_pms_configured():
+                logger.info("No PMs configured - PM reminder system disabled")
+                return
+            
+            # Create reminder detection service
+            reminder_detection_factory = ReminderDetectionFactory(
+                ai_service=self.ai_service,
+                pm_config=self.pm_config
+            )
+            self.reminder_detection = reminder_detection_factory.create()
+            
+            # Create reminder service (with AI service for follow-up message generation)
+            reminder_service_factory = ReminderServiceFactory(
+                signal_store=self.signal_store,
+                pm_config=self.pm_config,
+                ai_service=self.ai_service
+            )
+            self.reminder_service = reminder_service_factory.create()
+            
+            # Create reply detection service
+            reply_detection_factory = ReplyDetectionFactory(
+                ai_service=self.ai_service,
+                signal_store=self.signal_store
+            )
+            self.reply_detection = reply_detection_factory.create()
+            
+            logger.info("✅ PM reminder services initialized successfully")
+            
+        except ImportError as e:
+            logger.warning(f"⚠️  PM reminder services not available: {e}")
+            logger.warning("PM reminders will be disabled")
+        except Exception as e:
+            logger.error(f"❌ Failed to initialize PM reminder services: {e}", exc_info=True)
+            logger.warning("Continuing without PM reminder system")
+    
+    def _init_rag_services(self) -> None:
+        """Initialize RAG services for context-aware processing."""
+        try:
+            from services.embedding_service import EmbeddingService
+            from services.rag_service import RAGService
+            
+            logger.info("🔌 Initializing RAG services for context retrieval...")
+            
+            # Initialize services
+            self._embedding_service = EmbeddingService()
+            self._rag_service = RAGService()
+            
+            if self._rag_service and self._rag_service.enabled:
+                logger.info("✅ RAG services initialized for context retrieval")
+            else:
+                logger.info("RAG service is disabled, context fetching will use fallback")
+                
+        except ImportError as e:
+            logger.warning(f"⚠️  RAG services not available: {e}")
+            logger.warning("Context fetching will use fallback method")
+            self._embedding_service = None
+            self._rag_service = None
+        except Exception as e:
+            logger.error(f"❌ Failed to initialize RAG services: {e}", exc_info=True)
+            logger.warning("Context fetching will use fallback method")
+            self._embedding_service = None
+            self._rag_service = None
     
     def _init_email_components(self) -> None:
         """Initialize email processing components."""
@@ -218,6 +309,66 @@ class MessageProcessorService:
             return False
         
         return False
+    
+    def _find_existing_reminder(
+        self,
+        channel_id: str,
+        thread_id: Optional[str],
+        pm_user_id: str
+    ) -> Optional[Signal]:
+        """
+        Find existing reminder signal for the same channel/thread within the reminder window.
+        
+        Args:
+            channel_id: Channel ID
+            thread_id: Thread ID (if in thread)
+            pm_user_id: PM user ID
+            
+        Returns:
+            Existing reminder signal if found, None otherwise
+        """
+        try:
+            # Get all signals with reminder tag in this channel
+            signals = self.signal_store.get_signals(
+                tags=["reminder"],
+                status="active",
+                limit=100
+            )
+            
+            now = datetime.utcnow()
+            reminder_window = timedelta(minutes=int(os.getenv("REMINDER_WINDOW_MINUTES", "15")))
+            
+            for sig in signals:
+                # Check if same channel
+                if sig.channel_id != channel_id:
+                    continue
+                
+                # Check if same thread (or both are main channel messages)
+                if (sig.thread_id or "") != (thread_id or ""):
+                    continue
+                
+                # Check if from same PM
+                metadata = sig.extra_metadata or {}
+                reminder_pm_id = metadata.get("pm_user_id")
+                if reminder_pm_id != pm_user_id:
+                    continue
+                
+                # Check if within reminder window
+                signal_time = datetime.fromisoformat(sig.created_at.replace('Z', '+00:00'))
+                time_diff = now - signal_time
+                
+                if time_diff <= reminder_window:
+                    # Check if reminder is still pending
+                    reminder_status = metadata.get("status", "pending")
+                    if reminder_status in ["pending", "active"]:
+                        logger.debug(f"Found existing reminder {sig.signal_id} within window")
+                        return sig
+            
+            return None
+            
+        except Exception as e:
+            logger.warning(f"Error finding existing reminder: {e}")
+            return None
     
     def _check_pm_has_replied(self, channel_id: str, thread_ts: Optional[str] = None, pm_user_id: Optional[str] = None) -> bool:
         """
@@ -373,6 +524,83 @@ class MessageProcessorService:
         if keys_to_remove:
             logger.debug(f"Invalidated {len(keys_to_remove)} cache entries for channel {channel_id}")
     
+    def _fetch_project_context(
+        self,
+        project_name: Optional[str],
+        message_text: str,
+        limit: int = 20,
+    ) -> List[Dict[str, Any]]:
+        """
+        Fetch relevant context from project using RAG semantic search.
+        
+        Args:
+            project_name: Project name to search within
+            message_text: Current message text (for semantic similarity)
+            limit: Maximum number of context signals to return
+            
+        Returns:
+            List of context messages in Slack message format (for compatibility)
+        """
+        # Check if RAG is available
+        if not self._embedding_service or not self._rag_service:
+            logger.debug("RAG services not available, returning empty context")
+            return []
+        
+        if not self._rag_service.enabled:
+            logger.debug("RAG service disabled, returning empty context")
+            return []
+        
+        if not project_name:
+            logger.debug("No project name provided, skipping RAG context fetch")
+            return []
+        
+        if not message_text or not message_text.strip():
+            logger.debug("No message text provided, skipping RAG context fetch")
+            return []
+        
+        try:
+            # Generate embedding for the current message
+            logger.debug(f"Generating embedding for context search in project '{project_name}'")
+            query_embedding = self._embedding_service.generate_embedding(message_text)
+            
+            if not query_embedding:
+                logger.warning("Failed to generate query embedding, returning empty context")
+                return []
+            
+            # Search for similar signals in the project
+            logger.info(f"🔍 Searching RAG for similar signals in project '{project_name}'")
+            similar_signals = self._rag_service.search_project_context(
+                project_name=project_name,
+                query_embedding=query_embedding,
+                limit=limit,
+                min_score=0.5,  # Minimum similarity threshold
+            )
+            
+            if not similar_signals:
+                logger.debug(f"No similar signals found in project '{project_name}'")
+                return []
+            
+            # Convert Signal format to Slack message format for compatibility
+            context_messages = []
+            for signal in similar_signals:
+                # Format to match Slack message structure
+                context_msg = {
+                    "text": signal.get("text", ""),
+                    "user": signal.get("sender_name", "Unknown"),
+                    "ts": signal.get("timestamp", ""),
+                    "channel": signal.get("channel_name", ""),
+                    "type": "rag_context",
+                    "similarity_score": signal.get("similarity_score", 0),
+                }
+                context_messages.append(context_msg)
+            
+            logger.info(f"✅ Retrieved {len(context_messages)} similar signals from project '{project_name}' using RAG")
+            return context_messages
+            
+        except Exception as e:
+            logger.error(f"Error fetching project context via RAG: {e}", exc_info=True)
+            return []
+    
     def _fetch_channel_context(
         self,
         channel_id: str,
@@ -381,6 +609,9 @@ class MessageProcessorService:
     ) -> List[Dict[str, Any]]:
         """
         Fetch recent messages from a channel for context (24-48 hour rolling window).
+        
+        DEPRECATED: Use _fetch_project_context() for RAG-based semantic search.
+        This method is kept for backward compatibility.
         
         Args:
             channel_id: Slack channel ID
@@ -456,8 +687,10 @@ class MessageProcessorService:
         """
         Format historical messages as conversation context for AI.
         
+        Supports both Slack API format and RAG context format.
+        
         Args:
-            messages: List of message dictionaries from Slack API
+            messages: List of message dictionaries (Slack API or RAG format)
             limit: Maximum number of messages to include (default: 50)
             
         Returns:
@@ -472,20 +705,35 @@ class MessageProcessorService:
         formatted_lines = []
         for msg in recent_messages:
             try:
-                # Extract sender info
-                user_id = msg.get("user", "")
-                sender_name = "Unknown"
+                # Check if this is RAG context format
+                is_rag_context = msg.get("type") == "rag_context"
                 
-                if user_id:
-                    user_info = self.listener._get_user_info(user_id)
-                    sender_name = user_info.get("name") or user_info.get("real_name") or user_id
+                # Extract sender info
+                if is_rag_context:
+                    # RAG format: sender name is directly in the message
+                    sender_name = msg.get("user", "Unknown")
+                else:
+                    # Slack format: need to lookup user info
+                    user_id = msg.get("user", "")
+                    sender_name = "Unknown"
+                    
+                    if user_id:
+                        user_info = self.listener._get_user_info(user_id)
+                        sender_name = user_info.get("name") or user_info.get("real_name") or user_id
                 
                 # Extract timestamp
                 ts = msg.get("ts", "")
                 if ts:
                     try:
-                        dt = datetime.fromtimestamp(float(ts))
-                        timestamp_str = dt.strftime("%Y-%m-%d %H:%M")
+                        # Handle ISO format (from RAG) or Unix timestamp (from Slack)
+                        if isinstance(ts, str) and "T" in ts:
+                            # ISO format
+                            dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+                            timestamp_str = dt.strftime("%Y-%m-%d %H:%M")
+                        else:
+                            # Unix timestamp
+                            dt = datetime.fromtimestamp(float(ts))
+                            timestamp_str = dt.strftime("%Y-%m-%d %H:%M")
                     except (ValueError, TypeError):
                         timestamp_str = "Unknown"
                 else:
@@ -497,7 +745,12 @@ class MessageProcessorService:
                     continue
                 
                 # Format: [timestamp] sender_name: message_text
-                formatted_lines.append(f"[{timestamp_str}] {sender_name}: {text}")
+                # Add similarity score for RAG context (helpful for AI to gauge relevance)
+                if is_rag_context and msg.get("similarity_score"):
+                    score = msg.get("similarity_score", 0)
+                    formatted_lines.append(f"[{timestamp_str}] {sender_name} (similarity: {score:.2f}): {text}")
+                else:
+                    formatted_lines.append(f"[{timestamp_str}] {sender_name}: {text}")
                 
             except Exception as e:
                 logger.warning(f"Error formatting message for context: {e}")
@@ -662,24 +915,19 @@ class MessageProcessorService:
                     f"sender: {msg.sender_type})"
                 )
                 
-                # Get current message timestamp for filtering
-                current_ts = None
-                if msg.raw_messages and len(msg.raw_messages) > 0:
-                    current_ts = msg.raw_messages[0].get("slack_timestamp") or msg.raw_messages[0].get("ts")
-                
-                # Fetch context messages (24-48 hour rolling window)
+                # Fetch context using RAG (project-wide semantic search)
                 context_start_time = time.time()
-                context_messages = self._fetch_channel_context(
-                    channel_id=msg.channel_id,
-                    current_message_ts=current_ts,
-                    hours_back=48,
+                context_messages = self._fetch_project_context(
+                    project_name=project_name,
+                    message_text=msg.aggregated_text,
+                    limit=20,  # Get top 20 most similar signals
                 )
                 context_fetch_duration = time.time() - context_start_time
                 
                 if context_messages:
                     logger.info(
-                        f"✅ Fetched {len(context_messages)} context messages "
-                        f"in {context_fetch_duration:.2f}s from channel {msg.channel_name}"
+                        f"✅ Fetched {len(context_messages)} context signals via RAG "
+                        f"in {context_fetch_duration:.2f}s from project '{project_name}'"
                     )
                     
                     # Format context for AI
@@ -756,7 +1004,7 @@ class MessageProcessorService:
                     else:
                         logger.warning("Context fetched but empty after formatting - proceeding without context")
                 else:
-                    logger.warning(f"No context messages found or fetch failed for channel {msg.channel_name} - proceeding without context")
+                    logger.warning(f"No context signals found via RAG for project '{project_name}' - proceeding without context")
             elif needs_context and has_full_context:
                 logger.debug("Context needed but already have full context - skipping fetch")
             elif needs_context and not is_real_time:
@@ -854,6 +1102,116 @@ class MessageProcessorService:
             logger.info("Storing signal in signal store...")
             self.signal_store.add_signal(signal)
             logger.info(f"✅ Signal stored successfully")
+            
+            # PM Reminder Logic: Check if this is a PM message or reply to PM reminder
+            if self.pm_config and self.pm_config.has_pms_configured():
+                try:
+                    # Check if sender is a PM
+                    is_pm = self.pm_config.is_pm_user(msg.sender_id)
+                    
+                    if is_pm:
+                        # PM sent this message - check if reminder needed
+                        logger.info("📌 Detected PM message - checking if reminder needed...")
+                        
+                        if self.reminder_detection:
+                            reminder_result = self.reminder_detection.should_create_reminder(
+                                message_text=msg.aggregated_text,
+                                sender_id=msg.sender_id,
+                                channel_context={
+                                    "channel_name": msg.channel_name,
+                                    "thread_id": msg.thread_id,
+                                    "project_name": project_name,
+                                }
+                            )
+                            
+                            if reminder_result.get("should_create_reminder"):
+                                logger.info("✅ Adding reminder to existing signal")
+                                
+                                if self.reminder_service:
+                                    # Check if there's already a reminder for this message within the window
+                                    # Look for existing signal with reminder tag in same channel/thread
+                                    existing_reminder = self._find_existing_reminder(
+                                        channel_id=msg.channel_id,
+                                        thread_id=msg.thread_id,
+                                        pm_user_id=msg.sender_id
+                                    )
+                                    
+                                    if existing_reminder:
+                                        # Check if this is a follow-up from the PM themselves
+                                        # If PM is sending another message, they might be following up
+                                        # In this case, we should update the reminder with new context
+                                        # rather than canceling (agentic loop approach)
+                                        logger.info(f"📝 Found existing reminder {existing_reminder.signal_id} - updating with new context")
+                                        
+                                        # Update the existing signal's content with new aggregated text
+                                        # This allows the reminder to reflect the latest context
+                                        updated_text = f"{existing_reminder.aggregated_text}\n\n---\n\n{msg.aggregated_text}"
+                                        self.signal_store.update_signal(
+                                            existing_reminder.signal_id,
+                                            {"aggregated_text": updated_text}
+                                        )
+                                        
+                                        # Update reminder with new detection result
+                                        updated_signal = self.reminder_service.add_reminder_to_signal(
+                                            signal=existing_reminder,
+                                            pm_message=msg,
+                                            detection_result=reminder_result
+                                        )
+                                        logger.info(f"✅ Reminder updated with new context: {updated_signal.signal_id}")
+                                    else:
+                                        # Add reminder to the signal we just created
+                                        updated_signal = self.reminder_service.add_reminder_to_signal(
+                                            signal=signal,
+                                            pm_message=msg,
+                                            detection_result=reminder_result
+                                        )
+                                        logger.info(f"✅ Reminder added to signal: {updated_signal.signal_id}")
+                            else:
+                                logger.info(f"⏭️  No reminder needed: {reminder_result.get('reason')}")
+                    
+                    else:
+                        # Not from PM - check if this is a reply to an active reminder
+                        logger.debug("Checking if message is reply to active reminder...")
+                        
+                        if self.reply_detection and self.reminder_service:
+                            active_reminder = self.reply_detection.find_active_reminder_for_message(msg)
+                            
+                            if active_reminder:
+                                logger.info(f"📬 Found active reminder {active_reminder.signal_id} for this message")
+                                
+                                # Check if reply answers the question
+                                answers_question = self.reply_detection.check_if_reply_answers(
+                                    message=msg,
+                                    reminder_signal=active_reminder
+                                )
+                                
+                                if answers_question:
+                                    logger.info("✅ Reply answers question - cancelling reminder")
+                                    self.reminder_service.cancel_reminder(
+                                        signal_id=active_reminder.signal_id,
+                                        reason="replied"
+                                    )
+                                    
+                                    # Check if follow-up needed
+                                    follow_up_data = self.reply_detection.detect_follow_up_needed(
+                                        reply=msg,
+                                        original_reminder=active_reminder
+                                    )
+                                    
+                                    if follow_up_data:
+                                        logger.info("📝 Creating follow-up signal")
+                                        follow_up_signal = self.reply_detection.create_follow_up_signal(
+                                            follow_up_data=follow_up_data,
+                                            original_reminder=active_reminder,
+                                            reply_message=msg
+                                        )
+                                        logger.info(f"✅ Follow-up signal created: {follow_up_signal.signal_id}")
+                                else:
+                                    logger.info("⏭️  Reply doesn't fully answer - keeping reminder active")
+                
+                except Exception as e:
+                    logger.error(f"Error in PM reminder logic: {e}", exc_info=True)
+                    # Continue processing even if reminder logic fails
             
             # Log signal creation
             used_context = decision.get("reason", "").endswith("(with context)")

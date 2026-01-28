@@ -857,6 +857,169 @@ Keep it super short, casual, and use abbreviations. Sound like a busy PM texting
             "requires_task": bool(classification.get("requires_task", False)),
         }
     
+    def check_if_needs_reminder(
+        self,
+        message_text: str,
+        context: Optional[Dict[str, Any]] = None
+    ) -> Dict[str, Any]:
+        """
+        Determine if a PM message requires a reminder to be set.
+        
+        Args:
+            message_text: The message content
+            context: Optional context about channel/thread
+            
+        Returns:
+            Dictionary with decision:
+            {
+                "needs_reminder": bool,
+                "confidence": str,  # "high", "medium", "low"
+                "reason": str,
+                "message_type": str,  # "question", "request", "follow_up", etc.
+                "addressed_users": List[str],  # User IDs mentioned
+                "urgency": str,  # "high", "medium", "low"
+            }
+        """
+        context = context or {}
+        channel_name = context.get("channel_name", "unknown")
+        
+        # Extract user mentions
+        import re
+        addressed_users = re.findall(r'<@([A-Z0-9]+)>', message_text)
+        
+        system_prompt = """You are an AI assistant that analyzes Project Manager messages to determine if they require follow-up reminders.
+
+A message needs a reminder if it:
+- Asks a question that requires a response
+- Makes a request for action or information
+- Mentions specific people expecting their response
+- Has an implied expectation of follow-up
+
+A message does NOT need a reminder if it:
+- Is purely informational/status update
+- Is a casual greeting with no action needed
+- Already has a response in the thread
+- Is an acknowledgment (thanks, ok, noted, etc.)
+
+Analyze the message and respond ONLY with valid JSON in this exact format:
+{
+  "needs_reminder": true/false,
+  "confidence": "high/medium/low",
+  "reason": "brief explanation",
+  "message_type": "question/request/follow_up/status_update/greeting",
+  "urgency": "high/medium/low"
+}"""
+        
+        prompt = f"""Channel: {channel_name}
+Message: {message_text}
+
+Determine if this PM message requires a reminder. Consider:
+- Does it ask a question?
+- Does it request action or information?
+- Are specific users mentioned?
+- Is there an expectation of response?
+
+Respond with JSON only."""
+        
+        try:
+            response = self._call_ollama(prompt, system_prompt=system_prompt)
+            
+            # Parse JSON response
+            json_str = self._extract_json(response)
+            result = json.loads(json_str)
+            
+            if not result:
+                logger.warning("Failed to parse reminder check response, using safe defaults")
+                return {
+                    "needs_reminder": False,
+                    "confidence": "low",
+                    "reason": "Failed to parse AI response",
+                    "message_type": "unknown",
+                    "addressed_users": addressed_users,
+                    "urgency": "low",
+                }
+            
+            # Add addressed users and map to expected format
+            result["addressed_users"] = addressed_users
+            result["should_create_reminder"] = result.get("needs_reminder", False)
+            
+            # Validate and normalize fields
+            valid_confidence = ["high", "medium", "low"]
+            valid_types = ["question", "request", "follow_up", "status_update", "greeting", "unknown"]
+            valid_urgency = ["high", "medium", "low"]
+            
+            result["confidence"] = result.get("confidence", "medium") if result.get("confidence") in valid_confidence else "medium"
+            result["message_type"] = result.get("message_type", "unknown") if result.get("message_type") in valid_types else "unknown"
+            result["urgency"] = result.get("urgency", "medium") if result.get("urgency") in valid_urgency else "medium"
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"Error checking if reminder needed: {e}", exc_info=True)
+            return {
+                "needs_reminder": False,
+                "should_create_reminder": False,
+                "confidence": "low",
+                "reason": f"Error: {str(e)}",
+                "message_type": "error",
+                "addressed_users": addressed_users,
+                "urgency": "low",
+            }
+    
+    def generate_reminder_message(
+        self,
+        original_message: str,
+        context: Optional[Dict[str, Any]] = None
+    ) -> str:
+        """
+        Generate a contextual reminder message based on the original PM message.
+        
+        Args:
+            original_message: The original PM message that needs follow-up
+            context: Optional context (channel, time elapsed, etc.)
+            
+        Returns:
+            Generated reminder message text
+        """
+        context = context or {}
+        channel_name = context.get("channel_name", "")
+        time_elapsed = context.get("time_elapsed", "15 minutes")
+        
+        system_prompt = """You write short, casual reminder messages for Slack.
+
+Generate a reminder that:
+* References the original message/request
+* Sounds friendly and collaborative
+* Encourages a reply without pressure
+* Uses simple language
+
+Limit to 1–2 sentences. No greetings unless they exist in the original message."""
+        
+        prompt = f"""Original PM message: "{original_message}"
+Time since message: {time_elapsed}
+Channel: {channel_name}
+
+Generate a brief reminder message to follow up on this."""
+        
+        try:
+            response = self._call_ollama(prompt, system_prompt=system_prompt)
+            
+            # Clean up the response
+            reminder = response.strip()
+            
+            # Remove quotes if AI wrapped the message in them
+            if reminder.startswith('"') and reminder.endswith('"'):
+                reminder = reminder[1:-1]
+            
+            logger.info(f"Generated reminder message: {reminder[:100]}...")
+            return reminder
+            
+        except Exception as e:
+            logger.error(f"Error generating reminder message: {e}", exc_info=True)
+            
+            # Fallback generic reminder
+            return "Just checking in on this. Any updates?"
+    
     def test_connection(self) -> bool:
         """
         Test connection to Ollama.

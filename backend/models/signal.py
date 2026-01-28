@@ -736,6 +736,16 @@ class SignalStore:
         logger.info(f"Database enabled: {use_database}")
         logger.info(f"Backup storage path: {self.storage_path.absolute()}")
         
+        # Log process info for debugging Celery workers
+        import os
+        logger.info(f"Process ID: {os.getpid()}")
+        logger.info(f"Process name: {os.getenv('CELERY_WORKER_NAME', 'unknown')}")
+        
+        # Initialize RAG services for context-aware indexing
+        self._embedding_service = None
+        self._rag_service = None
+        self._init_rag_services()
+        
         # Initialize database connection
         if use_database:
             self._init_database()
@@ -743,11 +753,66 @@ class SignalStore:
             logger.info("Database disabled, using in-memory storage only")
             self._load_from_jsonl()
         
+        # Log final state
+        logger.info(f"Final state - Database available: {self._db_available}")
+        logger.info(f"Final state - Repository initialized: {self._repository is not None}")
         logger.info("=" * 80)
+    
+    def _init_rag_services(self) -> None:
+        """Initialize RAG and embedding services for context indexing."""
+        try:
+            from services.embedding_service import EmbeddingService
+            from services.rag_service import RAGService
+            
+            logger.info("🔌 Initializing RAG services...")
+            
+            # Initialize embedding service
+            self._embedding_service = EmbeddingService()
+            
+            # Initialize RAG service
+            self._rag_service = RAGService()
+            
+            # Test connections
+            if self._rag_service.enabled:
+                rag_connected = self._rag_service.test_connection()
+                embedding_connected = self._embedding_service.test_connection()
+                
+                if rag_connected and embedding_connected:
+                    logger.info("✅ RAG services initialized successfully")
+                else:
+                    logger.warning("⚠️  RAG services partially initialized (some tests failed)")
+            else:
+                logger.info("RAG service is disabled via configuration")
+                
+        except ImportError as e:
+            logger.warning(f"⚠️  RAG services not available: {e}")
+            logger.warning("Signals will be stored without RAG indexing")
+            self._embedding_service = None
+            self._rag_service = None
+        except Exception as e:
+            logger.error(f"❌ Failed to initialize RAG services: {e}", exc_info=True)
+            logger.warning("Continuing without RAG indexing")
+            self._embedding_service = None
+            self._rag_service = None
     
     def _init_database(self) -> None:
         """Initialize database connection and schema."""
         try:
+            # Ensure backend directory is in Python path for imports
+            import sys
+            import os
+            from pathlib import Path
+            
+            # Get the backend directory (parent of models directory)
+            backend_dir = Path(__file__).parent.parent
+            backend_dir_str = str(backend_dir)
+            
+            # Add to path if not already there
+            if backend_dir_str not in sys.path:
+                sys.path.insert(0, backend_dir_str)
+                logger.debug(f"Added {backend_dir_str} to Python path")
+            
+            # Now import db module
             from db import (
                 get_db_connection,
                 initialize_database,
@@ -757,10 +822,34 @@ class SignalStore:
             
             logger.info("🔌 Initializing PostgreSQL connection...")
             
+            # Log database configuration for debugging
+            from config.database import get_database_config
+            db_config = get_database_config()
+            logger.info(f"Database config - Host: {db_config.host}:{db_config.port}")
+            logger.info(f"Database config - Database: {db_config.database}")
+            logger.info(f"Database config - User: {db_config.user}")
+            
             # Get database connection
             db = get_db_connection()
+            logger.info(f"Database connection object retrieved: {type(db)}")
+            
+            # Try to connect
+            logger.info("Attempting to establish database connection...")
+            if not db.connect():
+                logger.error("❌ Failed to connect to database - connect() returned False")
+                logger.error("This might be due to:")
+                logger.error("  1. Database server not running")
+                logger.error("  2. Incorrect database credentials")
+                logger.error("  3. Network connectivity issues")
+                logger.error("  4. Environment variables not set in Celery worker")
+                self._db_available = False
+                self._load_from_jsonl()
+                return
+            
+            logger.info("✅ Database connection established")
             
             # Initialize schema
+            logger.info("Initializing database schema...")
             if initialize_database(db):
                 self._db_available = True
                 self._repository = SignalRepository(db)
@@ -770,13 +859,21 @@ class SignalStore:
                 logger.info(f"✅ Database initialized successfully")
                 logger.info(f"   Signals in database: {health.get('signals_count', 0)}")
                 logger.info(f"   Schema version: {health.get('schema_version', 'N/A')}")
+                logger.info(f"   Database available: {self._db_available}")
+                logger.info(f"   Repository initialized: {self._repository is not None}")
             else:
-                logger.warning("⚠️  Database initialization failed, falling back to JSONL")
+                logger.warning("⚠️  Database initialization failed (initialize_database returned False), falling back to JSONL")
                 self._db_available = False
                 self._load_from_jsonl()
                 
         except ImportError as e:
-            logger.warning(f"⚠️  Database module not available: {e}")
+            import sys
+            import os
+            logger.error(f"⚠️  Database module not available: {e}", exc_info=True)
+            logger.error(f"Python path: {sys.path}")
+            logger.error(f"Current working directory: {os.getcwd()}")
+            logger.error(f"Backend directory: {backend_dir_str if 'backend_dir_str' in locals() else 'unknown'}")
+            logger.error(f"File location: {__file__}")
             logger.warning("Falling back to JSONL storage")
             self._db_available = False
             self._load_from_jsonl()
@@ -831,7 +928,56 @@ class SignalStore:
             if len(self._cache) > self.max_signals:
                 self._cache.pop(0)
             
+            # Index in Qdrant for RAG (non-blocking - failures won't prevent signal storage)
+            self._index_in_qdrant(signal, signal_dict)
+            
             logger.info(f"✅ Signal {signal.signal_id} stored (cache size: {len(self._cache)})")
+    
+    def _index_in_qdrant(self, signal: Signal, signal_dict: Dict[str, Any]) -> None:
+        """
+        Index signal in Qdrant for semantic search (non-blocking).
+        
+        Args:
+            signal: Signal object to index
+            signal_dict: Signal dictionary representation
+        """
+        if not self._embedding_service or not self._rag_service:
+            logger.debug("RAG services not available, skipping Qdrant indexing")
+            return
+        
+        if not self._rag_service.enabled:
+            logger.debug("RAG service disabled, skipping Qdrant indexing")
+            return
+        
+        # Skip indexing if no project name (can't search without project context)
+        if not signal.project_name:
+            logger.debug(f"Signal {signal.signal_id} has no project name, skipping RAG indexing")
+            return
+        
+        try:
+            # Generate embedding for the signal text
+            logger.debug(f"Generating embedding for signal {signal.signal_id}")
+            embedding = self._embedding_service.generate_embedding(signal.aggregated_text)
+            
+            if not embedding:
+                logger.warning(f"Failed to generate embedding for signal {signal.signal_id}, skipping RAG indexing")
+                return
+            
+            # Index in Qdrant
+            success = self._rag_service.index_signal(
+                signal_id=signal.signal_id,
+                embedding=embedding,
+                signal_data=signal_dict,
+            )
+            
+            if success:
+                logger.debug(f"✅ Indexed signal {signal.signal_id} in Qdrant")
+            else:
+                logger.warning(f"Failed to index signal {signal.signal_id} in Qdrant")
+                
+        except Exception as e:
+            # Log but don't fail - RAG indexing is optional
+            logger.error(f"Error indexing signal {signal.signal_id} in Qdrant: {e}", exc_info=True)
     
     def get_signals(
         self,
@@ -858,8 +1004,19 @@ class SignalStore:
         Returns:
             List of signals matching criteria (newest first)
         """
+        logger.debug(f"Getting signals from signal store (db_available={self._db_available}, repository={self._repository is not None})")
+        
+        # If database was supposed to be available but isn't, try to re-initialize
+        if self._use_database and not self._db_available:
+            logger.warning("Database not available but should be - attempting to re-initialize...")
+            try:
+                self._init_database()
+            except Exception as e:
+                logger.error(f"Failed to re-initialize database: {e}")
+        
         # Try database first
         if self._db_available and self._repository:
+            logger.debug("Getting signals from database")
             try:
                 results = self._repository.get_all(
                     limit=limit,
@@ -872,6 +1029,7 @@ class SignalStore:
                 )
                 
                 # Convert to Signal objects
+                logger.debug(f"Retrieved {len(results) if results else 0} signals from database")
                 signals = []
                 for row in results:
                     try:
@@ -880,11 +1038,14 @@ class SignalStore:
                         logger.warning(f"Failed to parse signal from DB: {e}")
                         continue
                 
+                logger.debug(f"Successfully parsed {len(signals)} signals from database")
                 return signals
                 
             except Exception as e:
-                logger.error(f"❌ Database query failed: {e}")
+                logger.error(f"❌ Database query failed: {e}", exc_info=True)
                 # Fall through to cache
+        else:
+            logger.debug(f"Skipping database query - db_available={self._db_available}, repository={self._repository is not None}")
         
         # Fallback: Use in-memory cache
         with self._lock:
